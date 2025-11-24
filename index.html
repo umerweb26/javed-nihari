@@ -1,40 +1,82 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Javed Nihari</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Javed Nihari - Landing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@400;600&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-
-
-    <header class="top-nav">
-  <div class="nav-left">
-    <span class="contact">📞 03032376610</span>
-    <span class="location">📍 Saddar, Karachi</span>
+  <header class="top-nav">
+    <div class="nav-left">
+      <button class="nav-pill branch">
+        <span class="icon">📍</span>
+        <span class="content">
+          <span class="label">Change Branch</span>
+          <span class="sub-label">Javed Nihari Alamgir Road</span>
+        </span>
+      </button>
+      <button class="nav-pill phone">
+        <span class="icon">📞</span>
+        <span class="content">
+          <span class="label">+92 311-3254286</span>
+        </span>
+      </button>
+    </div>
+    <div class="nav-right">
+      <div id="greeting" class="greeting" aria-live="polite"></div>
+      <button class="cart-pill" aria-label="Cart">
+        <span class="cart-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M7 4h-2l-1 2v1h2l3.6 7.6-1.35 2.45A1 1 0 0 0 9 18h11v-2H10.42l.93-1.68h7.65a1 1 0 0 0 .96-.73L21 6H6.21L5.27 4H2V2h4a1 1 0 0 1 .92.62L7 4z" />
+          </svg>
+          <span class="cart-count">0</span>
+        </span>
+      </button>
+    </div>
+  </header>
+  <!-- Name capture modal -->
+  <div id="nameModal" class="modal-overlay" aria-hidden="true">
+    <div class="modal">
+      <h3>Welcome</h3>
+      <p>Enter your name to continue:</p>
+      <form id="nameForm">
+        <input id="visitorName" name="visitorName" type="text" placeholder="Your name" required>
+        <div class="modal-actions">
+          <button type="submit" class="btn modal-btn">Enter</button>
+          <button type="button" id="modalSkip" class="btn modal-btn ghost">Skip</button>
+        </div>
+      </form>
+    </div>
   </div>
-
-  <div class="nav-center">
-    <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710290-logo.png%3Fq%3D10&w=128&q=75" alt="Logo" class="logo">
-  </div>
-
-  <div class="nav-right">
-    <a href="#" class="cart">
-      🛒 <span>Cart</span>
-    </a>
-  </div>
-</header>
-<br>
-
-<!-- Banner -->
-
-<img class="banner-bg" src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710307-header-1.jpg%3Fver%3D10&w=1920&q=90" width="100%" height="100%" alt="">
-
-<button class="arrow left" onclick="prevBanner()">❮</button>
-<button class="arrow right" onclick="nextBanner()">❯</button>
-  <!-- Orange Navbar -->
-  <nav class="food-navbar">
+  <section class="hero">
+    <div class="hero-logo">
+      <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710290-logo.png%3Fq%3D10&w=128&q=75" alt="Javed Nihari logo">
+    </div>
+    <button class="hero-nav hero-nav--prev" aria-label="Previous slide">
+      <span>&#10094;</span>
+    </button>
+    <button class="hero-nav hero-nav--next" aria-label="Next slide">
+      <span>&#10095;</span>
+    </button>
+    <div class="hero-track">
+      <div class="hero-slide">
+        <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710307-header-1.jpg%3Fver%3D10&w=1920&q=90." alt="Javed Nihari hero banner 1" />
+      </div>
+      <div class="hero-slide">
+        <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710307-header-2.jpg%3Fver%3D10&w=1920&q=90." alt="Javed Nihari hero banner 2" />
+      </div>
+    </div>
+  </section>
+  <nav class="category-nav">
     <ul>
       <li><a href="#">Nihari</a></li>
       <li><a href="#">Haleem</a></li>
@@ -44,157 +86,358 @@
       <li><a href="#">Tin Pack</a></li>
     </ul>
   </nav>
+  <section class="search-bar">
+    <form>
+      <input type="text" placeholder="Search for nalli" />
+      <button type="submit" aria-label="Search">
+        <span>&#8594;</span>
+      </button>
+    </form>
+  </section>
+  <section class="popular">
+    <div class="popular-header">
+      <span class="popular-icon">🔥</span>
+      <div>
+        <h2>Popular Items</h2>
+        <p>Most ordered right now</p>
+      </div>
+    </div>
+  <!-- Mini cart / product showcase (placed under Popular items) -->
+    <section class="mini-cart">
+      <div class="mini-cart-inner">
+        <article class="mini-card">
+          <div class="mini-card-title">Nihari</div>
+          <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697440665-_0008_7a.jpg%3Fq%3D10&w=640&q=75" alt="Nihari" />
+          <div class="mini-card-caption">Classic slow-cooked beef nihari</div>
+          <div class="mini-card-footer">
+            <span class="price-pill">from Rs. 600</span>
+            <button class="mini-add">ADD</button>
+          </div>
+        </article>
 
-  <!-- Search Bar -->
-  <div class="search-container">
-    <input type="text" placeholder="Search for special dishes...">
-    <button class="search-btn">➜</button>
+        <article class="mini-card">
+          <div class="mini-card-title">Nalli Nihari</div>
+          <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697443215-Nali%20Nihari%20-min.png%3Fq%3D10&w=640&q=75" alt="Nalli Nihari" />
+          <div class="mini-card-caption">Rich bone-marrow nihari — melt-in-mouth</div>
+          <div class="mini-card-footer">
+            <span class="price-pill">from Rs. 1000</span>
+            <button class="mini-add">ADD</button>
+          </div>
+        </article>
+
+        <article class="mini-card">
+          <div class="mini-card-title">Maghaz Nihari</div>
+          <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697443261-magaz%20Nihari-min.png%3Fq%3D10&w=640&q=75" alt="Maghaz Nihari" />
+          <div class="mini-card-caption">Flavoursome brain nihari, traditional recipe</div>
+          <div class="mini-card-footer">
+            <span class="price-pill">from Rs. 1050</span>
+            <button class="mini-add">ADD</button>
+          </div>
+        </article>
+
+        <article class="mini-card">
+          <div class="mini-card-title">Special Nihari</div>
+          <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697443304-Special%20Nihari-min.png%3Fq%3D10&w=640&q=75" alt="Special Nihari" />
+          <div class="mini-card-caption">Chef's special — extra spices and garnishes</div>
+          <div class="mini-card-footer">
+            <span class="price-pill">from Rs. 1450</span>
+            <button class="mini-add">ADD</button>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="nihari-banner">
+      <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710165-_0008_NIHARI.jpg%3Fq%3D10&w=1920&q=75" alt="Nihari banner" />
+    </section>
+    <div class="popular-grid">
+      <article class="popular-card">
+        <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697440665-_0008_7a.jpg%3Fq%3D10&w=640&q=75" alt="Nihari" />
+        <div class="card-title">Nihari</div>
+        <div class="price-tag">from Rs. 600</div>
+        <button class="card-add">ADD</button>
+      </article>
+      <article class="popular-card">
+        <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697443215-Nali%20Nihari%20-min.png%3Fq%3D10&w=640&q=75" alt="Nalli Nihari" />
+        <div class="card-title">Nalli Nihari</div>
+        <div class="price-tag">from Rs. 1000</div>
+        <button class="card-add">ADD</button>
+      </article>
+      <article class="popular-card">
+        <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697443261-magaz%20Nihari-min.png%3Fq%3D10&w=640&q=75" alt="Maghaz Nihari" />
+        <div class="card-title">Maghaz Nihari</div>
+        <div class="price-tag">from Rs. 1050</div>
+        <button class="card-add">ADD</button>
+      </article>
+      <article class="popular-card">
+        <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697443304-Special%20Nihari-min.png%3Fq%3D10&w=640&q=75" alt="Special Nihari" />
+        <div class="card-title">Special Nihari</div>
+        <div class="price-tag">from Rs. 1450</div>
+        <button class="card-add">ADD</button>
+      </article>
+    </div>
+ 
+
+        <!-- <article class="mini-card">
+          <div class="mini-card-title">Nalli Nihari</div>
+          <img src="Nalli-nihare.png" alt="Nalli Nihari" />
+          <div class="mini-card-footer">
+            <span class="price-pill">from Rs. 1000</span>
+            <button class="mini-add">ADD</button>
+          </div>
+        </article>
+
+        <article class="mini-card">
+          <div class="mini-card-title">Maghaz Nihari</div>
+          <img src="maghaz-nihare.png" alt="Maghaz Nihari" />
+          <div class="mini-card-footer">
+            <span class="price-pill">from Rs. 1050</span>
+            <button class="mini-add">ADD</button>
+          </div>
+        </article>
+
+        <article class="mini-card">
+          <div class="mini-card-title">Special Nihari</div>
+          <img src="special-nihare.png" alt="Special Nihari" />
+          <div class="mini-card-footer">
+            <span class="price-pill">from Rs. 1450</span>
+            <button class="mini-add">ADD</button>
+          </div>
+        </article>
+      </div>
+    </section> --> 
+
+  <!-- <section class="product-highlight">
+    <article class="stock-card">
+      <span class="badge">Out Of Stock</span>
+      <img src="special.png" alt="Chicken Nihari" />
+      <h3>Chicken</h3>
+      <p class="price">From Rs. 200</p>
+      <button class="add-btn">ADD</button>
+    </article>
+  </section> -->
+  <div class="haleem-banner"> 
+    <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710160-_0007_HALEEM.jpg%3Fq%3D10&w=1920&q=75" alt="Haleem" />
+  </div> 
+  <section class="haleem-products">
+    <div class="popular-grid">
+      <article class="popular-card">
+        <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710290-logo.png%3Fq%3D10&w=128&q=75" alt="Haleem 1" />
+        <div class="card-title">Haleem</div>
+        <div class="price-tag">from Rs. 500</div>
+        <button class="card-add">ADD</button>
+      </article>
+      <article class="popular-card">
+        <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710290-logo.png%3Fq%3D10&w=128&q=75" alt="Haleem 2" />
+        <div class="card-title">Haleem Special</div>
+        <div class="price-tag">from Rs. 600</div>
+        <button class="card-add">ADD</button>
+      </article>
+      <article class="popular-card">
+        <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710290-logo.png%3Fq%3D10&w=128&q=75" alt="Haleem 3" />
+        <div class="card-title">Lahori Haleem</div>
+        <div class="price-tag">from Rs. 700</div>
+        <button class="card-add">ADD</button>
+      </article>
+      <article class="popular-card">
+        <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710290-logo.png%3Fq%3D10&w=128&q=75" alt="Haleem 4" />
+        <div class="card-title">Quetta Haleem</div>
+        <div class="price-tag">from Rs. 800</div>
+        <button class="card-add">ADD</button>
+      </article>
+    </div>
+  </section>
+  <div class="biryani-banner">
+    <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710155-_0006_biryani%2520and%2520piulao.jpg%3Fq%3D10&w=1920&q=75" alt="Biryani Banner" />
   </div>
-
-  <section class="popular-items">
-    <h2>Popular Items</h2>
-
-    <div class="items-container">
-        
-        <div class="item-card">
-            <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710290-logo.png%3Fq%3D10&w=128&q=75" alt="Special Nihari">
-            <h3>Special Nihari</h3>
-            <p>Slow-cooked rich and spicy nihari.</p>
-            <span class="price">Rs. 1000</span>
+  <section class="biryani-products">
+    <div class="popular-grid">
+      <article class="popular-card">
+        <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710290-logo.png%3Fq%3D10&w=128&q=75" alt="Biryani 1" />
+        <div class="card-title">Biryani</div>
+        <div class="price-tag">from Rs. 600</div>
+        <button class="card-add">ADD</button>
+      </article>
+      <article class="popular-card">
+        <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710290-logo.png%3Fq%3D10&w=128&q=75" alt="Vegetable Pulao" />
+        <div class="card-title">Vegetable Pulao</div>
+        <div class="price-tag">from Rs. 700</div>
+        <button class="card-add">ADD</button>
+      </article>
+      <article class="popular-card">
+        <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710290-logo.png%3Fq%3D10&w=128&q=75" alt="Beef Kabuli" />
+        <div class="card-title">Beef Kabuli Biryani</div>
+        <div class="price-tag">from Rs. 800</div>
+        <button class="card-add">ADD</button>
+      </article>
+      <article class="popular-card">
+        <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710290-logo.png%3Fq%3D10&w=128&q=75" alt="Biryani 4" />
+        <div class="card-title">Saud Biryani</div>
+        <div class="price-tag">from Rs. 900</div>
+        <button class="card-add">ADD</button>
+      </article>
+    </div>
+  </section>
+  <div class="tandoor-banner">
+    <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710135-_0003_Tandoor.jpg%3Fq%3D10&w=1920&q=75" alt="Tandoor Banner" />
+  </div>
+  <section class="tandoor-products">
+    <div class="popular-grid">
+      <article class="popular-card">
+        <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697440833-_0000_Javed%20New%20Design%206a.jpg%3Fq%3D10&w=640&q=75" alt="Tandoor 1" />
+        <div class="card-title">Tandoor</div>
+        <div class="price-tag">from Rs. 500</div>
+        <button class="card-add">ADD</button>
+      </article>
+      <article class="popular-card">
+        <img src=https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710290-logo.png%3Fq%3D10&w=128&q=75" alt="Tandoor 2" />
+        <div class="card-title">Dodh Wali Roti</div>
+        <div class="price-tag">from Rs. 600</div>
+        <button class="card-add">ADD</button>
+      </article>
+      <article class="popular-card">
+        <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710290-logo.png%3Fq%3D10&w=128&q=75" alt="Tandoor 3" />
+        <div class="card-title">Afghani Roti</div>
+        <div class="price-tag">from Rs. 700</div>
+        <button class="card-add">ADD</button>
+      </article>
+      <article class="popular-card">
+        <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710290-logo.png%3Fq%3D10&w=128&q=75" alt="Tandoor 4" />
+        <div class="card-title">Chapati Roti</div>
+        <div class="price-tag">from Rs. 800</div>
+        <button class="card-add">ADD</button>
+      </article>
+    </div>
+  </section>
+  <div class="drink-banner">
+    <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710127-_0001_Soft%2520Drink.jpg%3Fq%3D10&w=1920&q=75" alt="Drink Banner" />
+  </div>
+  <section class="drink-products">
+    <div class="popular-grid">
+      <article class="popular-card">
+        <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697443479-Pepsi%20can.png%3Fq%3D10&w=640&q=75" alt="Drink 1" />
+        <div class="card-title">Cola Next Drink</div>
+        <div class="price-tag">from Rs. 200</div>
+        <button class="card-add">ADD</button>
+      </article>
+      <article class="popular-card">
+        <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1708499051-ssss.webp%3Fq%3D10&w=640&q=75" alt="Drink 2" />
+        <div class="card-title">7 Up Drink</div>
+        <div class="price-tag">from Rs. 250</div>
+        <button class="card-add">ADD</button>
+      </article>
+      <article class="popular-card">
+        <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710290-logo.png%3Fq%3D10&w=128&q=75" alt="Drink 3" />
+        <div class="card-title">Tin Pack Drink</div>
+        <div class="price-tag">from Rs. 300</div>
+        <button class="card-add">ADD</button>
+      </article>
+      <article class="popular-card">
+        <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710290-logo.png%3Fq%3D10&w=128&q=75" alt="Drink 4" />
+        <div class="card-title">Water Bottle</div>
+        <div class="price-tag">from Rs. 350</div>
+        <button class="card-add">ADD</button>
+      </article>
+    </div>
+  </section>
+  <div class="tin-banner">
+    <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710122-_0000_tin%2520pack.jpg%3Fq%3D10&w=1920&q=75" alt="Tin Banner" />
+  </div>
+  <section class="tin-products">
+    <div class="popular-grid">
+      <article class="popular-card">
+        <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697443501-_0006_9a.jpg%3Fq%3D10&w=640&q=75" alt="Tin 1" />
+        <div class="card-title">Specail Saag</div>
+        <div class="price-tag">from Rs. 400</div>
+        <button class="card-add">ADD</button>
+      </article>
+      <article class="popular-card">
+        <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697443501-_0006_9a.jpg%3Fq%3D10&w=640&q=75" alt="Tin 2" />
+        <div class="card-title">Special Nihare</div>
+        <div class="price-tag">from Rs. 500</div>
+        <button class="card-add">ADD</button>
+      </article>
+      <article class="popular-card">
+        <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697443501-_0006_9a.jpg%3Fq%3D10&w=640&q=75" alt="Tin 3" />
+        <div class="card-title">Beef Nihare</div>
+        <div class="price-tag">from Rs. 600</div>
+        <button class="card-add">ADD</button>
+      </article>
+      <article class="popular-card">
+        <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697443501-_0006_9a.jpg%3Fq%3D10&w=640&q=75" alt="Tin 4" />
+        <div class="card-title">Javed Nihare</div>
+        <div class="price-tag">from Rs. 700</div>
+        <button class="card-add">ADD</button>
+      </article>
+    </div>
+  </section>
+  <section class="legacy-section">
+    <div>
+      <h2>A Legacy of Authentic Nihari Since Decades</h2>
+      <p>
+        Javed Nihari is a celebrated culinary icon of Karachi, serving authentic, premium-quality Nihari for
+        generations. From classic flavors to rich, aromatic varieties, we bring you the true taste of tradition. Visit
+        us to experience Karachi's finest Nihari, where heritage meets exceptional flavor.
+      </p>
+    </div>
+  </section>
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Javed Nihari</h3>
+        <p>Authentic Nihari since decades</p>
+      </div>
+      <div class="footer-section">
+        <h4>Contact</h4>
+        <p>📞 +92 311-3254286</p>
+        <p>📍 Alamgir Road, Karachi</p>
+      </div>
+      <div class="footer-section">
+        <h4>Follow Us</h4>
+        <div class="social-links">
+          <a href="#">Facebook</a>
+          <a href="#">Instagram</a>
+          <a href="#">Twitter</a>
         </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Javed Nihari. All rights reserved.</p>
+    </div>
+  </footer>
+  <!-- No JavaScript per request; hero slider and fixed nav handled with CSS only -->
+  <script>
+    // Minimal script to handle name capture and greeting (localStorage)
+    // Updated: always show modal on each page load; prefill stored name if present
+    (function () {
+      try {
+        const modal = document.getElementById('nameModal');
+        const form = document.getElementById('nameForm');
+        const input = document.getElementById('visitorName');
+        const skip = document.getElementById('modalSkip');
+        const greeting = document.getElementById('greeting');
 
-        <div class="item-card">
-            <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710290-logo.png%3Fq%3D10&w=128&q=75" alt="Beef Nihari">
-            <h3>Beef Nihari</h3>
-            <p>Classic beef nihari with perfect taste.</p>
-            <span class="price">Rs. 600</span>
-        </div>
+        function showModal() { if (modal) { modal.setAttribute('aria-hidden', 'false'); modal.classList.add('open'); } }
+        function hideModal() { if (modal) { modal.setAttribute('aria-hidden', 'true'); modal.classList.remove('open'); } }
+        function setGreeting(name) { if (!greeting) return; greeting.textContent = name ? Welcome, ${name} : ''; }
 
-        <div class="item-card">
-            <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710290-logo.png%3Fq%3D10&w=128&q=75" alt="Maghaz Nihari">
-            <h3>Maghaz Nihari</h3>
-            <p>Premium nihari with fresh maghaz topping.</p>
-            <span class="price">Rs. 1000</span>
-        </div>
+        const stored = localStorage.getItem('visitorName');
+        if (stored) { setGreeting(stored); if (input) input.value = stored; }
 
-        <div class="item-card">
-            <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710290-logo.png%3Fq%3D10&w=128&q=75" alt="Nali Nihari">
-            <h3>Nali Nihari</h3>
-            <p>Premium nihari with fresh nali topping.</p>
-            <span class="price">Rs. 1450</span>
-        </div>
-        </div>
+        // Always show modal on each page load (so refresh triggers it again)
+        showModal();
+        input && input.focus();
 
-<img class="banner-bg-2" src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710160-_0007_HALEEM.jpg%3Fq%3D10&w=1920&q=75" width="100%" height="100%" alt="">
+        form && form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const v = input && input.value && input.value.trim();
+          if (v) { localStorage.setItem('visitorName', v); setGreeting(v); }
+          hideModal();
+        });
 
-<button class="arrow left" onclick="prevBanner()">❮</button>
-<button class="arrow right" onclick="nextBanner()">❯</button>
-<br>        
-        <div class="item-card-2">
-            <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710290-logo.png%3Fq%3D10&w=128&q=75" alt="Special Nihari">
-            <h3>chicken</h3>
-            <span class="price">Rs. 1000</span>
-        </div>
-        <div class="item-card-3">
-            <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710290-logo.png%3Fq%3D10&w=128&q=75" alt="Beef Nihari">
-            <h3></h3>
-            <span class="price"></span>
-            </div>
-
-            <div class="item-card-3">
-            <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710290-logo.png%3Fq%3D10&w=128&q=75" alt="Beef Nihari">
-            <h3></h3>
-            <span class="price"></span>
-            </div>
-
-            <div class="item-card-3">
-            <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710290-logo.png%3Fq%3D10&w=128&q=75" alt="Beef Nihari">
-            <h3></h3>
-            <span class="price"></span>
-            </div>
-            
-            <img class="banner-bg-2" src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710155-_0006_biryani%2520and%2520piulao.jpg%3Fq%3D10&w=1920&q=75" width="100%" height="100%" alt="">
-
-<button class="arrow left" onclick="prevBanner()">❮</button>
-<button class="arrow right" onclick="nextBanner()">❯</button>
-<br>        
-        <div class="item-card-4">
-            <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710290-logo.png%3Fq%3D10&w=128&q=75" alt="Special Nihari">
-            <h3>chicken Biryani</h3>
-            <span class="price">Rs. 320</span>
-        </div>
-
-           <div class="item-card-4">
-            <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710290-logo.png%3Fq%3D10&w=128&q=75" alt="Special Nihari">
-            <h3>chicken Pulao</h3>
-            <span class="price">Rs. 320</span>
-        </div>
-<img class="banner-bg-2" src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710135-_0003_Tandoor.jpg%3Fq%3D10&w=1920&q=75" width="100%" height="100%" alt="">
-
-<button class="arrow left" onclick="prevBanner()">❮</button>
-<button class="arrow right" onclick="nextBanner()">❯</button>
-<div class="item-card-4">
-            <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710290-logo.png%3Fq%3D10&w=128&q=75" alt="Special Nihari">
-            <h3>roti</h3>
-            <span class="price">Rs. 30</span>
-        </div>
-
-           <div class="item-card-4">
-            <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710290-logo.png%3Fq%3D10&w=128&q=75" alt="Special Nihari">
-            <h3>dhoot wali roti</h3>
-            <span class="price">Rs. 50</span>
-        </div>
-
-        <img class="banner-bg-2" src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710127-_0001_Soft%2520Drink.jpg%3Fq%3D10&w=1920&q=75" width="100%" height="100%" alt="">
-
-<button class="arrow left" onclick="prevBanner()">❮</button>
-<button class="arrow right" onclick="nextBanner()">❯</button>
-<div class="item-card-4">
-            <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710290-logo.png%3Fq%3D10&w=128&q=75" alt="Special Nihari">
-            <h3>mineral water</h3>
-            <span class="price">Rs. 60</span>
-        </div>
-
-           <div class="item-card-4">
-            <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710290-logo.png%3Fq%3D10&w=128&q=75" alt="Special Nihari">
-            <h3>cold drink</h3>
-            <span class="price">Rs. 100</span>
-        </div>
-
-        <img class="banner-bg-2" src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710122-_0000_tin%2520pack.jpg%3Fq%3D10&w=1920&q=75" width="100%" height="100%" alt="">
-
-<button class="arrow left" onclick="prevBanner()">❮</button>
-<button class="arrow right" onclick="nextBanner()">❯</button>
-<div class="item-card-4">
-            <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710290-logo.png%3Fq%3D10&w=128&q=75" alt="Special Nihari">
-            <h3>tin nihari can</h3>
-            <span class="price">Rs. 1400</span>
-        </div>
-
-           <div class="item-card-4">
-            <img src="https://javednihari.com/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fupload%2F1697710290-logo.png%3Fq%3D10&w=128&q=75" alt="Special Nihari">
-            <h3>tin beef haleem</h3>
-            <span class="price">Rs.1600</span>
-        </div>
-
-<br>
-<br>
-
-        <p class="paragraph">Javed Nihari, with its decades of legacy, is a culinary institution in Karachi. 
-          Our restaurant has been serving exquisite Nihari, a traditional Pakistani delicacy,
-           for generations. Whether you're a connoisseur of Nihari or new to this flavorful dish,
-            Javed Nihari offers a wide variety of Nihari options to tantalize your taste buds.
-             Join us to savor the true essence of Nihari in the heart of Karachi, where tradition and 
-             taste come together to create an unforgettable dining experience.</p>
-             <br>
-<div class="footer">
-    <p>© 2025 Javed Nihari. All rights reserved. Unauthorized use or copying of content is strictly 
-© 2025 Javed Nihari. All rights reserved. Unauthorized use or copying of content is strictly prohibited.© 2025 Javed Nihari. All rights reserved. Unauthorized use or copying of content is strictly prohibited.© 2025 Javed Nihari. All rights reserved. Unauthorized use or copying of content is strictly prohibited.
-© 2025 Javed Nihari. All rights reserved. Unauthorized use or copying of content is strictly prohibited.© 2025 Javed Nihari. All rights reserved. Unauthorized use or copying of content is strictly prohibited.© 2025 Javed Nihari. All rights reserved. Unauthorized use or copying of content is strictly prohibited.
-© 2025 Javed Nihari. All rights reserved. Unauthorized use or copying of content is strictly prohibited.© 2025 Javed Nihari. All rights reserved. Unauthorized use or copying of content is strictly prohibited.© 2025 Javed Nihari. All rights reserved. Unauthorized use or copying of content is strictly prohibited.
-© 2025 Javed Nihari. All rights reserved. Unauthorized use or copying of content is strictly prohibited.
-</p>
-</div>
-
+        skip && skip.addEventListener('click', function () { hideModal(); });
+      } catch (e) { /* silent fail */ }
+    })();
+  </script>
 </body>
+
 </html>
